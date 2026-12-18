@@ -4,6 +4,7 @@ export class UISoundEngine {
     this.ctx = null;
     this.muted = false;
     this.unlocked = false;
+    this.muted = localStorage.getItem("portfolio_muted") === "true";
 
     const unlock = () => {
       if (!this.ctx) {
@@ -21,6 +22,18 @@ export class UISoundEngine {
 
     window.addEventListener("pointerdown", unlock, { once: true });
     window.addEventListener("keydown", unlock, { once: true });
+  }
+   setMuted(muted) {
+    this.muted = Boolean(muted);
+    localStorage.setItem("portfolio_muted", String(this.muted));
+
+    // Avisar a todos los Web Components (Shadow DOM) del cambio de estado
+    window.dispatchEvent(
+      new CustomEvent("portfolio:sound-change", {
+        detail: { muted: this.muted }
+      })
+    );
+    return this.muted;
   }
 
   toggleMute() {

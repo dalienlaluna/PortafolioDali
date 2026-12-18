@@ -20,9 +20,14 @@ document.querySelectorAll(".ui-sound").forEach((el) => {
 });
 
 const soundBtn = document.getElementById("sound-toggle");
+
 soundBtn.addEventListener("click", () => {
   sfx.enabled = !sfx.enabled;
   soundBtn.textContent = sfx.enabled ? "🔊" : "🔇";
+   // Silenciar también etiquetas <audio> o <video> en el documento principal
+    document.querySelectorAll("audio, video").forEach((media) => {
+      media.muted = isMuted;
+    });
   if (sfx.enabled) sfx.click();
 });
 
