@@ -18,18 +18,29 @@
     X: 000 | Y: 000
   </div>
 
-  <nav class="floating-nav" aria-label="Navegación principal">
-    <div class="nav-links">
+  <nav class="floating-nav" id="floating-nav" aria-label="Navegación principal">
+    <button
+      id="nav-menu-toggle"
+      class="control-btn mobile-only ui-sound"
+      aria-expanded="false"
+      aria-label="Abrir menú de navegación"
+    >
+      ☰ <span class="mono" id="mobile-nav-label">Menú</span>
+    </button>
+
+    <div class="nav-links" id="nav-links">
       <a href="#sistemas" class="nav-item ui-sound" data-target="sistemas" data-i18n="nav_sys">I. Sistemas</a>
       <a href="#matematicas" class="nav-item ui-sound" data-target="matematicas" data-i18n="nav_math">II. Matemáticas</a>
       <a href="#arte" class="nav-item ui-sound" data-target="arte" data-i18n="nav_art">III. Arte & Audio</a>
       <a href="#humano" class="nav-item ui-sound" data-target="humano" data-i18n="nav_human">IV. Rincón Humano</a>
     </div>
+
     <div class="nav-divider"></div>
     <button id="sound-toggle" class="control-btn ui-sound" title="Audio UI">🔊</button>
     <button id="lang-toggle" class="control-btn mono ui-sound" title="Idioma / Language">EN</button>
     <button id="theme-toggle" class="control-btn ui-sound" title="Atmósfera">☀️</button>
   </nav>
+
 
   <main>
     <sec-hero id="inicio" class="snap-block" data-code="SYS // ROOT"></sec-hero>
