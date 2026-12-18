@@ -31,6 +31,29 @@ soundBtn.addEventListener("click", () => {
   if (sfx.enabled) sfx.click();
 });
 
+
+
+// 2. Selector de idioma
+const langBtn = document.getElementById("lang-toggle");
+langBtn.addEventListener("click", () => {
+  currentLang = currentLang === "es" ? "en" : "es";
+  langBtn.textContent = currentLang === "es" ? "EN" : "ES";
+  applyLanguage(currentLang);
+});
+
+// 3. Selector de atmósfera (Oscuro / Claro)
+const themeBtn = document.getElementById("theme-toggle");
+themeBtn.addEventListener("click", () => {
+  const root = document.documentElement;
+  const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", nextTheme);
+  themeBtn.textContent = nextTheme === "dark" ? "☀️" : "🌙";
+});
+
+// 4. Detección de secciones y HUD
+const hudSection = document.getElementById("hud-section");
+const navItems = document.querySelectorAll(".nav-item");
+
 // 1.5 Menú colapsable en móvil
 const floatingNav = document.getElementById("floating-nav");
 const navMenuToggle = document.getElementById("nav-menu-toggle");
@@ -55,28 +78,6 @@ if (floatingNav && navMenuToggle) {
     if (!floatingNav.contains(e.target)) closeMenu();
   });
 }
-
-
-// 2. Selector de idioma
-const langBtn = document.getElementById("lang-toggle");
-langBtn.addEventListener("click", () => {
-  currentLang = currentLang === "es" ? "en" : "es";
-  langBtn.textContent = currentLang === "es" ? "EN" : "ES";
-  applyLanguage(currentLang);
-});
-
-// 3. Selector de atmósfera (Oscuro / Claro)
-const themeBtn = document.getElementById("theme-toggle");
-themeBtn.addEventListener("click", () => {
-  const root = document.documentElement;
-  const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", nextTheme);
-  themeBtn.textContent = nextTheme === "dark" ? "☀️" : "🌙";
-});
-
-// 4. Detección de secciones y HUD
-const hudSection = document.getElementById("hud-section");
-const navItems = document.querySelectorAll(".nav-item");
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
