@@ -50,15 +50,15 @@ class SecHero extends BaseSectionComponent {
         <!-- Tarjeta de presentación / Contacto -->
         <div class="identity-bar">
           <div class="identity-info">
-            <strong class="author-name">Tu Nombre Aquí</strong>
+            <strong class="author-name">Ricardo Dalí Amaya Cárdenas</strong>
             <span class="role-badge mono" data-i18n="role_badge"></span>
           </div>
 
           <div class="contact-actions">
-            <a href="https://github.com" target="_blank" rel="noopener" class="action-link mono">
+            <a href="https://github.com/dalienlaluna/PortafolioDali" target="_blank" rel="noopener" class="action-link mono">
               GitHub ↗
             </a>
-            <button type="button" id="btn-email" class="action-btn mono" data-email="tu.correo@ejemplo.com">
+            <button type="button" id="btn-email" class="action-btn mono" data-email="dali.amaya@hotmail.com">
               <span data-i18n="btn_copy_email"></span>
             </button>
             <button type="button" id="btn-print" class="action-btn secondary mono no-print" data-i18n="btn_print">
