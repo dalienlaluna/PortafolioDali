@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.sistemas-header {
+  margin-bottom: 2.5rem;
+  border-left: 3px solid var(--accent-primary, #00f0ff);
+  padding-left: 1.25rem;
+}
+
+.section-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-primary, #00f0ff);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  margin: 0 0 0.75rem 0;
+  color: var(--text-primary, #f0f4f8);
+  font-weight: 700;
+}
+
+.section-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #a0aec0);
+  max-width: 68ch;
+  margin: 0;
+}
+
+.stack-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem; /* Espacio generoso para que cada módulo destaque */
+  width: 100%;
+}
+
+.module-slot {
+  width: 100%;
+}
+
+/* Vista de impresión limpia */
+@media print {
+  .stack-container {
+    gap: 1.5rem;
+  }
+}

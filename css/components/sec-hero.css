@@ -1,0 +1,168 @@
+/* css/components/sec-hero.css */
+
+/* Ajuste específico del :host para que el header no tenga línea superior */
+:host {
+  border-top: none !important;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.hero-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-tag {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--accent, #38bdf8);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-card, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  color: var(--text-secondary, #94a3b8);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-primary, #f8fafc);
+  max-width: 22ch;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--text-secondary, #94a3b8);
+  max-width: 64ch;
+}
+
+/* Barra de identidad y contacto */
+.identity-bar {
+  margin-top: 16px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.identity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.author-name {
+  font-size: 1.15rem;
+  color: var(--text-primary, #f8fafc);
+}
+
+.role-badge {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.action-link,
+.action-btn {
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-accent, rgba(56, 189, 248, 0.4));
+  background: transparent;
+  color: var(--accent, #38bdf8);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.action-link:hover,
+.action-btn:hover {
+  background: var(--accent, #38bdf8);
+  color: var(--bg-main, #0b0f19);
+  transform: translateY(-1px);
+}
+
+.action-btn.secondary {
+  border-color: var(--border-subtle, rgba(255, 255, 255, 0.15));
+  color: var(--text-secondary, #94a3b8);
+}
+
+.action-btn.secondary:hover {
+  background: var(--text-primary, #f8fafc);
+  color: var(--bg-main, #0b0f19);
+}
+
+.action-btn.copied {
+  border-color: #10b981;
+  background: #10b981;
+  color: #052e16;
+}
+
+.print-only-contact {
+  display: none;
+}
+
+@media print {
+  :host {
+    min-height: auto;
+  }
+  .status-pill,
+  .contact-actions {
+    display: none !important;
+  }
+  .print-only-contact {
+    display: block;
+    font-size: 0.9rem;
+    color: #333;
+  }
+}

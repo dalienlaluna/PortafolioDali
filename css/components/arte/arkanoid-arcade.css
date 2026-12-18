@@ -1,0 +1,385 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+}
+
+.arcade-card {
+  width: 100%;
+  background: var(--bg-surface, rgba(13, 16, 28, 0.92));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.arcade-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.arcade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(244, 63, 94, 0.15);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.arcade-topbar h3 {
+  margin: 0.4rem 0 0.15rem 0;
+  font-size: 1.35rem;
+  color: #f8fafc;
+}
+
+.arcade-topbar p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-mini {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-mini:hover {
+  border-color: #fb7185;
+  background: rgba(244, 63, 94, 0.16);
+}
+
+/* Contenedor del Juego + HUD */
+.cabinet-frame {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #090b14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hud-score { color: #00f5d4; }
+.hud-level { color: #ff9e00; }
+.hud-lives { color: #ff4d6d; }
+
+/* Stage relativo donde vive el Canvas y los Overlays UI */
+.canvas-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 7;
+  background: #12121c;
+  border: 2px solid #2e2e46;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Overlays UI (Menú, Manual, Opciones, Vida Perdida, Game Over) */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 22, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  z-index: 10;
+  animation: fadeInOverlay 0.25s ease;
+}
+
+.ui-overlay.hidden {
+  display: none;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.game-logo {
+  font-family: var(--font-mono, monospace);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #00f5d4, #00bbf9, #ff4d6d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 0.35rem 0;
+}
+
+.game-tagline {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0 0 1.6rem 0;
+}
+
+.menu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 260px;
+}
+
+.btn-arcade {
+  width: 100%;
+  padding: 0.75rem 1.2rem;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-arcade:hover {
+  transform: translateY(-2px);
+  border-color: #00f5d4;
+  background: rgba(0, 245, 212, 0.14);
+}
+
+.btn-arcade.primary {
+  background: linear-gradient(135deg, #ff4d6d, #ff9e00);
+  color: #090b14;
+  border: none;
+  box-shadow: 0 6px 20px rgba(255, 77, 109, 0.35);
+}
+
+.btn-arcade.primary:hover {
+  box-shadow: 0 8px 26px rgba(255, 77, 109, 0.55);
+}
+
+/* Paneles internos de Manual y Opciones */
+.subpanel-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 86%;
+  overflow-y: auto;
+  background: rgba(18, 22, 38, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.subpanel-box h4 {
+  margin: 0 0 0.85rem 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 1.05rem;
+  color: #00f5d4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.45rem;
+}
+
+.manual-section {
+  margin-bottom: 1rem;
+}
+
+.manual-section h5 {
+  margin: 0 0 0.4rem 0;
+  font-size: 0.82rem;
+  color: #ff9e00;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.manual-section p, .manual-list {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.manual-list {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+.swatch-brick {
+  width: 34px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.swatch-b1 { background: #ff4d6d; }
+.swatch-b2 {
+  background: repeating-linear-gradient(45deg, #00bbf9, #00bbf9 5px, #0284c7 5px, #0284c7 10px);
+  border: 1px solid #7dd3fc;
+}
+.swatch-b3 {
+  background: linear-gradient(135deg, #94a3b8, #475569);
+  border: 1px solid #cbd5e1;
+}
+
+.swatch-pu {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #090b14;
+}
+
+/* Opciones */
+.option-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.86rem;
+  color: #e2e8f0;
+}
+
+.option-row:last-child {
+  border-bottom: none;
+}
+
+.option-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.option-ctrl input[type="range"] {
+  width: 110px;
+  accent-color: #00f5d4;
+}
+
+.seg-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: #00f5d4;
+  color: #090b14;
+  font-weight: 700;
+  border-color: #00f5d4;
+}
+
+/* Aviso animado de Vida Perdida */
+.life-lost-banner {
+  background: rgba(127, 29, 29, 0.72);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  pointer-events: none;
+}
+
+.life-lost-title {
+  font-family: var(--font-mono, monospace);
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #fecaca;
+  margin: 0 0 0.4rem 0;
+  animation: pulseShake 0.45s ease;
+}
+
+@keyframes pulseShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* Pantalla de Game Over */
+.gameover-title {
+  font-family: var(--font-mono, monospace);
+  font-size: 2rem;
+  font-weight: 900;
+  color: #ff4d6d;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+}
+
+.stats-summary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0.85rem 1.4rem;
+  margin-bottom: 1.35rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.controls-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}

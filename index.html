@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio | Ingeniería, Matemáticas & Arte Técnico</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <div id="math-backdrop" aria-hidden="true"></div>
+
+  <div class="corner-hud hud-top-left mono">
+    <span class="pulse-dot"></span><span id="hud-section">SYS // INIT</span>
+  </div>
+  <div class="corner-hud hud-bottom-left mono" id="hud-coords">
+    X: 000 | Y: 000
+  </div>
+
+  <nav class="floating-nav" aria-label="Navegación principal">
+    <div class="nav-links">
+      <a href="#sistemas" class="nav-item ui-sound" data-target="sistemas" data-i18n="nav_sys">I. Sistemas</a>
+      <a href="#matematicas" class="nav-item ui-sound" data-target="matematicas" data-i18n="nav_math">II. Matemáticas</a>
+      <a href="#arte" class="nav-item ui-sound" data-target="arte" data-i18n="nav_art">III. Arte & Audio</a>
+      <a href="#humano" class="nav-item ui-sound" data-target="humano" data-i18n="nav_human">IV. Rincón Humano</a>
+    </div>
+    <div class="nav-divider"></div>
+    <button id="sound-toggle" class="control-btn ui-sound" title="Audio UI">🔊</button>
+    <button id="lang-toggle" class="control-btn mono ui-sound" title="Idioma / Language">EN</button>
+    <button id="theme-toggle" class="control-btn ui-sound" title="Atmósfera">☀️</button>
+  </nav>
+
+  <main>
+    <sec-hero id="inicio" class="snap-block" data-code="SYS // ROOT"></sec-hero>
+    <sec-sistemas id="sistemas" class="portfolio-section snap-block" data-code="SEC_01 // LOW_LEVEL"></sec-sistemas>
+   
+    
+    <sec-matematicas   id="matematicas"   class="portfolio-section snap-block"   data-code="SEC_02 // APPLIED_MATH"></sec-matematicas>
+
+    <sec-arte-juegos id="arte" class="portfolio-section snap-block" data-code="SEC_03 // ARTE"></sec-arte-juegos >
+
+    <sec-rincon-creativo id="humano" class="portfolio-section snap-block" data-code="SEC_04 // HUMAN"></sec-rincon-creativo>
+  </main>
+
+  <aside class="companion-dock">
+    <div id="companion-panel" class="companion-panel">
+      <p id="companion-msg" data-i18n="comp_msg">¡Hola! Haz clic en mí para ver enlaces de contacto y código en GitHub.</p>
+      <div style="margin-top: 10px; display: flex; gap: 10px;" class="mono">
+        <a href="https://github.com" target="_blank" class="ui-sound" style="color: var(--accent);">GitHub ↗</a>
+        <span style="color: var(--text-secondary);">|</span>
+        <span style="color: var(--text-secondary);">v1.2 Modular</span>
+      </div>
+    </div>
+
+    <div class="rig-stage">
+      <div class="gear-backdrop" aria-hidden="true">
+        <svg id="gear-main" class="gear-svg gear-main" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="28" />
+          <circle cx="50" cy="50" r="10" />
+          <path d="M50 8v10M50 82v10M8 50h10M82 50h10M20.3 20.3l7.1 7.1M72.6 72.6l7.1 7.1M79.7 20.3l-7.1 7.1M27.4 72.6l-7.1 7.1M34 11l3.5 9.4M62.5 79.6L66 89M11 34l9.4 3.5M79.6 62.5L89 66M66 11l-3.5 9.4M37.5 79.6L34 89M89 34l-9.4 3.5M20.4 62.5L11 66" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <svg id="gear-secondary" class="gear-svg gear-secondary" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="26" />
+          <circle cx="50" cy="50" r="9" />
+          <path d="M50 10v12M50 78v12M10 50h12M78 50h12M21.7 21.7l8.5 8.5M69.8 69.8l8.5 8.5M78.3 21.7l-8.5 8.5M30.2 69.8l-8.5 8.5" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div id="rig-trigger" class="companion-rig-slot ui-sound" title="Interactuar / Footer">
+        <span class="mono" style="font-size: 0.75rem; color: var(--accent);">[RIG]</span>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
