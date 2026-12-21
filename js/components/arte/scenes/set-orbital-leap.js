@@ -2,6 +2,7 @@
  * Set 04 · Salto Orbital (De la Tierra a la Luna)
  * Escena espacial en Canvas 2D + DOM jerárquico sin librerías externas.
  */
+//Revisar estructura con respecto a otras escenas
 export const SetOrbitalLeap = {
   id: "orbital-leap",
   name: { es: "Set 04 · Salto Orbital", en: "Set 04 · Orbital Leap" },

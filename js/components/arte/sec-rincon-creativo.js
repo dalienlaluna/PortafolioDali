@@ -243,6 +243,7 @@ class SecRinconCreativo extends BaseSectionComponent {
     console.log(`Evaluating timeline at ${currentTime.toFixed(2)}s: switching to scene "${slot.sceneId}" (${slot.label})`);
   }
 
+  //Agregar función para cambiar de escena, con transición suave y actualización de versos
   switchScene(sceneId, sectionLabel = "") {
     const nextScene = this.sceneMap[sceneId];
     if (!nextScene || this.activeSceneId === sceneId) return;
