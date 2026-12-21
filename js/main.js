@@ -31,7 +31,30 @@ soundBtn.addEventListener("click", () => {
   if (sfx.enabled) sfx.click();
 });
 
+// 1.5 Menú colapsable en móvil
+const floatingNav = document.getElementById("floating-nav");
+const navMenuToggle = document.getElementById("nav-menu-toggle");
 
+if (floatingNav && navMenuToggle) {
+  const closeMenu = () => {
+    floatingNav.classList.remove("open");
+    navMenuToggle.setAttribute("aria-expanded", "false");
+  };
+
+  navMenuToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = floatingNav.classList.toggle("open");
+    navMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navItems.forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!floatingNav.contains(e.target)) closeMenu();
+  });
+}
 
 // 2. Selector de idioma
 const langBtn = document.getElementById("lang-toggle");
