@@ -1,14 +1,15 @@
 import { applyLanguage } from "./i18n.js";
 import { UISoundEngine } from "./audio.js";
-import { BackdropController } from "./backdrop.js";
+//import { BackdropController } from "./backdrop.js";
 import "./components/sec-hero.js";
 import "./components/sistemas/sec-sistemas.js";
 import "./components/matematicas/sec-matematicas.js";
 import "./components/arte/sec-arte-juegos.js";
 import "./components/arte/sec-rincon-creativo.js";
+import "./components/companion-assistant.js";
 
 const sfx = new UISoundEngine();
-const backdrop = new BackdropController();
+//const backdrop = new BackdropController();
 
 let currentLang = "es";
 let activeSectionId = "inicio";
@@ -96,6 +97,9 @@ const observer = new IntersectionObserver((entries) => {
 
         // Gancho futuro: aquí notificaremos al Rig 2D el cambio de sección
         // rigController.setSection(id);
+        window.dispatchEvent(new CustomEvent("portfolio:companion-context", {
+          detail: { context: id }
+        }));
       }
     }
   });
@@ -112,15 +116,15 @@ window.addEventListener("mousemove", (e) => {
 }, { passive: true });
 
 // 6. Panel desplegable del Rig / Footer
-const rigTrigger = document.getElementById("rig-trigger");
-const companionPanel = document.getElementById("companion-panel");
+//const rigTrigger = document.getElementById("rig-trigger");
+//const companionPanel = document.getElementById("companion-panel");
 
-rigTrigger.addEventListener("click", () => companionPanel.classList.toggle("open"));
+//rigTrigger.addEventListener("click", () => companionPanel.classList.toggle("open"));
 
-window.addEventListener("scroll", () => {
-  const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 40;
-  if (nearBottom) companionPanel.classList.add("open");
-}, { passive: true });
+//window.addEventListener("scroll", () => {
+//  const nearBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 40;
+//  if (nearBottom) companionPanel.classList.add("open");
+//}, { passive: true });
 
 // 7. Bucle principal (60/120 FPS)
 function loop(time) {
