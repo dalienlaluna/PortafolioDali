@@ -152,8 +152,17 @@ const CONTEXT_DATA = {
       }
     ]
   },
+  analitica:{
+    badge: { es: "IV. ANALÍTICA & SIMULACIÓN", en: "IV. ANALYTICS & SIMULATION" },
+    intro: {
+      es: "Simulación estocástica en tiempo real con llegadas tipo Poisson, selección de anaqueles y teoría de colas en 3 cajas.",
+      en: "Real-time stochastic simulation with Poisson arrivals, weighted shelf selection, and 3-lane queuing theory."
+    },
+    anim: "explain",
+    expr: "happy"    
+  },
   humano: {
-    badge: { es: "IV. RINCÓN HUMANO", en: "IV. HUMAN CORNER" },
+    badge: { es: "V. RINCÓN HUMANO", en: "V. HUMAN CORNER" },
     intro: {
       es: "El lado orgánico: poesía, ilustración y escenas animadas sincronizadas al espectro de audio.",
       en: "The organic side: poetry, illustration, and animated scenes synced to the audio spectrum."
@@ -209,7 +218,7 @@ class CompanionAssistant extends BaseSectionComponent {
 
     this._onContextEvent = (e) => {
       const ctx = e.detail?.context;
-      console.log("CompanionAssistant: context event received:", ctx);
+      
       if (ctx && CONTEXT_DATA[ctx]) {
         this.setContext(ctx);
       }

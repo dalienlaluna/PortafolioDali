@@ -7,6 +7,7 @@ import "./components/matematicas/sec-matematicas.js";
 import "./components/arte/sec-arte-juegos.js";
 import "./components/arte/sec-rincon-creativo.js";
 import "./components/companion-assistant.js";
+import "./components/sec-analitica-datos.js";
 
 const sfx = new UISoundEngine();
 //const backdrop = new BackdropController();
@@ -129,7 +130,7 @@ window.addEventListener("mousemove", (e) => {
 // 7. Bucle principal (60/120 FPS)
 function loop(time) {
   if (!document.hidden) {
-    backdrop.update(time);
+    //backdrop.update(time);
   }
   requestAnimationFrame(loop);
 }
