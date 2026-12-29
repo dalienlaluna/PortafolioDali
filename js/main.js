@@ -8,6 +8,7 @@ import "./components/arte/sec-arte-juegos.js";
 import "./components/arte/sec-rincon-creativo.js";
 import "./components/companion-assistant.js";
 import "./components/analitica/sec-analitica-datos.js";
+import "./components/site-footer.js";
 
 const sfx = new UISoundEngine();
 //const backdrop = new BackdropController();
@@ -104,7 +105,7 @@ const observer = new IntersectionObserver((entries) => {
       }
     }
   });
-}, { threshold: 0.05 });
+}, { threshold: 0.0 });
 
 document.querySelectorAll(".snap-block").forEach((sec) => observer.observe(sec));
 

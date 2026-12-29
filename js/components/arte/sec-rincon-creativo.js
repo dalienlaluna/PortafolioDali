@@ -1,3 +1,4 @@
+// js/components/arte/sec-rincon-creativo.js
 import { BaseSectionComponent } from "../../core/BaseSectionComponent.js";
 import { SetNightRunner } from "./scenes/set-night-runner.js";
 import { SetBackVista } from "./scenes/set-back-vista.js";
@@ -8,7 +9,6 @@ class SecRinconCreativo extends BaseSectionComponent {
   constructor() {
     super();
 
-    // Catálogo de Sets disponibles
     this.sceneMap = {
       "night-runner": SetNightRunner,
       "back-vista": SetBackVista,
@@ -16,26 +16,20 @@ class SecRinconCreativo extends BaseSectionComponent {
       "orbital-leap": SetOrbitalLeap
     };
 
-    // =========================================================
-    // GUION / TIMELINE DEL VIDEOCLIP (segundos de la canción)
-    // Ajusta start y end según las secciones reales de tu tema
-    // =========================================================
     this.timeline = [
       { sceneId: "night-runner", start: 0, end: 12, label: "Intro / Verso 1" },
-      { sceneId: "back-vista",   start: 12, end: 27.5, label: "Precoro / Puente" },
+      { sceneId: "back-vista", start: 12, end: 27.5, label: "Precoro / Puente" },
       { sceneId: "night-runner", start: 27.5, end: 39, label: "Verso 2" },
-      { sceneId: "back-vista",   start: 39, end: 54, label: "Precoro / Puente" },
-      { sceneId: "moon-surf",   start: 54, end: 66.1, label: "Coro 1 / Coro 1" },
-      { sceneId: "orbital-leap",   start: 66.1, end: 78, label: "Coro 1 / Coro 1" }
-      
+      { sceneId: "back-vista", start: 39, end: 54, label: "Precoro / Puente" },
+      { sceneId: "moon-surf", start: 54, end: 66.1, label: "Coro 1" },
+      { sceneId: "orbital-leap", start: 66.1, end: 78, label: "Coro 2" }
     ];
 
-    this.directorMode = "auto"; // "auto" | "night-runner" | "back-vista"
+    this.directorMode = "auto";
     this.activeScene = null;
     this.activeSceneId = null;
     this.showRigGuides = false;
 
-    // Estado de Audio y Web Audio API
     this.audioCtx = null;
     this.analyser = null;
     this.freqData = null;
@@ -43,12 +37,40 @@ class SecRinconCreativo extends BaseSectionComponent {
     this.prevBass = 0;
     this.beatDecay = 0;
 
-    // Loop de animación
     this.rafId = null;
     this.lastFrameTime = 0;
-
-    // Pista por defecto (cámbiala por la ruta real de tu canción)
     this.defaultTrack = "./assets/audio/luna-rota.mp3";
+  }
+
+  get cssPath() {
+    return "./css/components/arte/sec-rincon-creativo.css";
+  }
+
+  get translations() {
+    return {
+      es: {
+        tag: "// ANIMACIÓN PROCEDURAL & AUDIO REACTIVO",
+        title: "V. Rincón Creativo",
+        desc: "Videoclip interactivo construido sin librerías externas: combina fondos y terrenos generativos en Canvas 2D con personajes articulados mediante rigs jerárquicos en DOM (transform-origin por pivote) y análisis de frecuencias en tiempo real con Web Audio API. Activa las Guías de Rig para inspeccionar las articulaciones.",
+        play: "▶ Reproducir",
+        pause: "⏸ Pausar",
+        guides: "🎯 Guías de Rig",
+        upload: "🎵 Subir audio",
+        fullscreen: "⛶ Pantalla completa",
+        exit_fullscreen: "🗗 Salir"
+      },
+      en: {
+        tag: "// PROCEDURAL ANIMATION & REACTIVE AUDIO",
+        title: "V. Creative Corner",
+        desc: "Zero-dependency interactive music video: blends generative Canvas 2D landscapes with articulated characters driven by hierarchical DOM rigs (pivot-based transform-origin) and real-time frequency analysis via Web Audio API. Toggle Rig Guides to inspect joint pivots.",
+        play: "▶ Play",
+        pause: "⏸ Pause",
+        guides: "🎯 Rig Guides",
+        upload: "🎵 Upload audio",
+        fullscreen: "⛶ Fullscreen",
+        exit_fullscreen: "🗗 Exit"
+      }
+    };
   }
 
   connectedCallback() {
@@ -57,6 +79,7 @@ class SecRinconCreativo extends BaseSectionComponent {
       this.shadowRoot.innerHTML = this.template();
     }
 
+    this.elShell = this.shadowRoot.querySelector("#rc-shell");
     this.elStage = this.shadowRoot.querySelector("#rc-stage");
     this.elCurtain = this.shadowRoot.querySelector("#rc-curtain");
     this.elSceneTitle = this.shadowRoot.querySelector("#rc-scene-title");
@@ -64,16 +87,20 @@ class SecRinconCreativo extends BaseSectionComponent {
     this.elSeek = this.shadowRoot.querySelector("#rc-seek");
     this.elTime = this.shadowRoot.querySelector("#rc-time");
     this.elGuidesBtn = this.shadowRoot.querySelector("#rc-guides-btn");
+    this.elFullscreenBtn = this.shadowRoot.querySelector("#rc-fullscreen-btn");
     this.elFile = this.shadowRoot.querySelector("#rc-file");
     this.audioEl = this.shadowRoot.querySelector("#rc-audio");
+
     const volSlider = this.shadowRoot.querySelector("#rc-volume");
     volSlider?.addEventListener("input", (e) => {
       if (this.audioEl) {
         this.audioEl.volume = parseFloat(e.target.value);
       }
     });
+
     this.modeButtons = Array.from(this.shadowRoot.querySelectorAll("[data-mode]"));
 
+    this._syncTexts();
     this.bindEvents();
     this.switchScene("night-runner");
     this.startLoop();
@@ -88,14 +115,44 @@ class SecRinconCreativo extends BaseSectionComponent {
     }
   }
 
-  get cssPath() {
-    return "./css/components/arte/sec-rincon-creativo.css";
+  onLanguageChanged() {
+    this._syncTexts();
   }
-   template() {
+
+  _syncTexts() {
+    const lang = document.documentElement.lang === "en" ? "en" : "es";
+    const t = this.translations[lang];
+    this.shadowRoot.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key]) el.textContent = t[key];
+    });
+    if (this.elPlayBtn && this.audioEl) {
+      this.elPlayBtn.textContent = this.audioEl.paused ? t.play : t.pause;
+    }
+    this._updateFullscreenLabel();
+  }
+
+  _updateFullscreenLabel() {
+    if (!this.elFullscreenBtn) return;
+    const lang = document.documentElement.lang === "en" ? "en" : "es";
+    const isFs = Boolean(this.shadowRoot.fullscreenElement || document.fullscreenElement);
+    this.elFullscreenBtn.textContent = isFs
+      ? this.translations[lang].exit_fullscreen
+      : this.translations[lang].fullscreen;
+  }
+
+  template() {
     const cssUrl = new URL("../../../css/components/arte/sec-rincon-creativo.css", import.meta.url).href;
     return `
       <link rel="stylesheet" href="${cssUrl}" />
-      <div class="clip-shell">
+
+      <div class="section-header">
+        <span class="section-tag mono" data-i18n="tag"></span>
+        <h2 data-i18n="title"></h2>
+        <p class="section-desc" data-i18n="desc"></p>
+      </div>
+
+      <div class="clip-shell" id="rc-shell">
         <div class="director-bar">
           <div class="scene-badge">
             <span class="live-dot"></span>
@@ -108,7 +165,7 @@ class SecRinconCreativo extends BaseSectionComponent {
             <button class="chip-btn" data-mode="back-vista">Set 02 · Mirador 3/4</button>
             <button class="chip-btn" data-mode="moon-surf">Set 03 · Aurora</button>
             <button class="chip-btn" data-mode="orbital-leap">Set 04 · Salto Orbital</button>
-            <button class="chip-btn" id="rc-guides-btn">🎯 Guías de Rig</button>
+            <button class="chip-btn" id="rc-guides-btn" data-i18n="guides">🎯 Guías de Rig</button>
           </div>
         </div>
 
@@ -123,11 +180,18 @@ class SecRinconCreativo extends BaseSectionComponent {
             <input type="range" class="seek-slider" id="rc-seek" min="0" max="100" step="0.1" value="0" />
             <span class="time-label" id="rc-time">0:00 / 0:00</span>
           </div>
-          <input type="range" id="rc-volume" min="0" max="1" step="0.05" value="0.75">
+
+          <div class="volume-wrap">
+            <span>🔊</span>
+            <input type="range" class="vol-slider" id="rc-volume" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen" />
+          </div>
+
           <label class="upload-label">
-            🎵 Subir audio
+            <span data-i18n="upload">🎵 Subir audio</span>
             <input type="file" class="upload-input" id="rc-file" accept="audio/*" />
           </label>
+
+          <button type="button" class="icon-btn" id="rc-fullscreen-btn">⛶ Pantalla completa</button>
         </div>
 
         <audio id="rc-audio" preload="none" crossorigin="anonymous" src="${this.defaultTrack}"></audio>
@@ -136,7 +200,8 @@ class SecRinconCreativo extends BaseSectionComponent {
   }
 
   bindEvents() {
-    // Botones de modo Director (Auto / Set 01 / Set 02)
+    const getLang = () => (document.documentElement.lang === "en" ? "en" : "es");
+
     this.modeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const mode = btn.dataset.mode;
@@ -151,7 +216,6 @@ class SecRinconCreativo extends BaseSectionComponent {
       });
     });
 
-    // Botón de Guías de Rig
     this.elGuidesBtn.addEventListener("click", () => {
       this.showRigGuides = !this.showRigGuides;
       this.elGuidesBtn.classList.toggle("is-guides-active", this.showRigGuides);
@@ -160,7 +224,21 @@ class SecRinconCreativo extends BaseSectionComponent {
       }
     });
 
-    // Play / Pause
+    // Pantalla completa sobre el reproductor completo (.clip-shell)
+    this.elFullscreenBtn?.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement && !this.shadowRoot.fullscreenElement) {
+          await this.elShell.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        console.warn("Fullscreen no disponible:", err);
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => this._updateFullscreenLabel());
+
     this.elPlayBtn.addEventListener("click", async () => {
       this.initAudioGraph();
       if (this.audioCtx && this.audioCtx.state === "suspended") {
@@ -175,21 +253,20 @@ class SecRinconCreativo extends BaseSectionComponent {
     });
 
     this.audioEl.addEventListener("play", () => {
-      this.elPlayBtn.textContent = "⏸ Pausar";
+      this.elPlayBtn.textContent = this.translations[getLang()].pause;
     });
 
     this.audioEl.addEventListener("pause", () => {
-      this.elPlayBtn.textContent = "▶ Reproducir";
+      this.elPlayBtn.textContent = this.translations[getLang()].play;
     });
 
     this.audioEl.addEventListener("ended", () => {
-      this.elPlayBtn.textContent = "▶ Reproducir";
+      this.elPlayBtn.textContent = this.translations[getLang()].play;
       if (this.directorMode === "auto") {
         this.switchScene(this.timeline[0].sceneId);
       }
     });
 
-    // Barra de progreso / Scrubbing
     this.elSeek.addEventListener("input", () => {
       if (Number.isFinite(this.audioEl.duration)) {
         const targetTime = (Number(this.elSeek.value) / 100) * this.audioEl.duration;
@@ -200,7 +277,6 @@ class SecRinconCreativo extends BaseSectionComponent {
       }
     });
 
-    // Subir archivo de audio propio
     this.elFile.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -229,10 +305,9 @@ class SecRinconCreativo extends BaseSectionComponent {
     this.sourceConnected = true;
   }
 
-  // Evalúa qué Set corresponde al segundo actual de la canción
   evaluateTimeline(currentTime) {
     if (this.directorMode !== "auto") return;
-    
+
     const slot =
       this.timeline.find((item) => currentTime >= item.start && currentTime < item.end) ||
       this.timeline[this.timeline.length - 1];
@@ -240,17 +315,14 @@ class SecRinconCreativo extends BaseSectionComponent {
     if (slot && slot.sceneId !== this.activeSceneId) {
       this.switchScene(slot.sceneId, slot.label);
     }
-    console.log(`Evaluating timeline at ${currentTime.toFixed(2)}s: switching to scene "${slot.sceneId}" (${slot.label})`);
   }
 
-  //Agregar función para cambiar de escena, con transición suave y actualización de versos
   switchScene(sceneId, sectionLabel = "") {
     const nextScene = this.sceneMap[sceneId];
     if (!nextScene || this.activeSceneId === sceneId) return;
 
     this.activeSceneId = sceneId;
 
-    // Transición suave con cortinilla
     if (this.elCurtain) this.elCurtain.classList.add("is-fading");
 
     setTimeout(() => {
@@ -260,7 +332,7 @@ class SecRinconCreativo extends BaseSectionComponent {
 
       this.activeScene = nextScene;
       this.activeScene.mount(this.elStage, {
-        showRigGuides: this.showRigGuides        
+        showRigGuides: this.showRigGuides
       });
 
       const lang = document.documentElement.lang === "en" ? "en" : "es";
@@ -296,7 +368,6 @@ class SecRinconCreativo extends BaseSectionComponent {
     const high = avgRange(0.48, 0.88);
     const energy = bass * 2.2 + mid * 1.3 + high * 1.5;
 
-    // Detección de golpe (beat) por pico repentino en graves
     const deltaBass = bass - this.prevBass;
     this.prevBass = bass;
     if (deltaBass > 0.08 && bass > 0.38) {

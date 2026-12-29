@@ -1,0 +1,166 @@
+/* css/components/site-footer.css */
+:host {
+  display: block;
+  width: 100%;
+  position: relative;
+  margin-top: 48px;
+  padding-top: 28px; /* Espacio reservado arriba para que asome el huevo */
+  overflow: visible;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Huevo de pascua físico escondido detrás del borde superior del footer */
+.easter-egg-peek {
+  position: absolute;
+  top: 28px;
+  right: clamp(24px, 12vw, 140px);
+  width: 44px;
+  height: 54px;
+  z-index: 1;
+  pointer-events: none;
+  transform: translateY(16px) rotate(-8deg);
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+}
+
+/* Cuando el usuario tira del scroll hasta el tope inferior */
+.easter-egg-peek.is-visible {
+  transform: translateY(-26px) rotate(6deg);
+  opacity: 1;
+}
+
+.easter-egg-peek svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 -4px 10px rgba(56, 189, 248, 0.35));
+}
+
+/* Contenedor principal del footer (z-index 2 para tapar la base del huevo) */
+.footer-card {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  background: var(--bg-main, #0b0f19);
+  padding: 28px clamp(16px, 4vw, 36px) 36px;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+  letter-spacing: -0.01em;
+}
+
+.brand-title span {
+  color: var(--accent, #38bdf8);
+}
+
+.brand-author {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #94a3b8);
+}
+
+/* Enlaces rápidos */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.f-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.14));
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  color: var(--text-primary, #e2e8f0);
+  text-decoration: none;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.f-btn:hover {
+  border-color: var(--accent, #38bdf8);
+  color: var(--accent, #38bdf8);
+  transform: translateY(-1px);
+}
+
+.f-btn.top-btn {
+  border-color: var(--border-accent, rgba(56, 189, 248, 0.35));
+  color: var(--accent, #38bdf8);
+}
+
+/* Nota de transparencia Humano + IA */
+.transparency-bar {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.05);
+  border: 1px dashed rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.transparency-bar strong {
+  color: var(--text-primary, #f8fafc);
+}
+
+.build-specs {
+  font-size: 0.72rem;
+  color: var(--accent, #38bdf8);
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .footer-top {
+    flex-direction: column;
+  }
+  .easter-egg-peek {
+    right: 28px;
+  }
+}
+
+@media print {
+  :host {
+    margin-top: 16px;
+    padding-top: 0;
+  }
+  .easter-egg-peek,
+  .footer-links {
+    display: none !important;
+  }
+}

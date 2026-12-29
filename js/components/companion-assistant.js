@@ -182,24 +182,10 @@ const CONTEXT_DATA = {
     ]
   },
   footer: {
-    badge: { es: "EASTER EGG", en: "EASTER EGG" },
-    intro: {
-      es: "¡Llegaste hasta el fondo del código! Pocos exploradores bajan hasta aquí.",
-      en: "You made it to the bottom of the code! Few explorers scroll all the way down."
-    },
-    anim: "excited",
-    expr: "wink",
-    topics: [
-      {
-        label: { es: "Contacto", en: "Contact" },
-        text: {
-          es: "Si te gustó esta mezcla de ingeniería y arte, ¡conectemos por GitHub o correo!",
-          en: "If you enjoyed this blend of engineering and art, let's connect via GitHub or email!"
-        },
-        anim: "wave",
-        expr: "happy"
-      }
-    ]
+    expr: "proud", // O la expresión positiva que tengas en tu carpeta assets/companion/
+    pose: "wave",
+    es: "¡Llegaste al final! Dato transparente: tú diseñaste la arquitectura sin librerías, los modelos matemáticos y el arte; yo ayudé a picar el código modular y cazar bugs juntos.",
+    en: "You made it to the end! Full disclosure: you designed the zero-library architecture, math models, and artwork; I helped write the modular code and squash bugs together."
   }
 };
 
@@ -390,6 +376,16 @@ class CompanionAssistant extends BaseSectionComponent {
     this._faceImg.addEventListener("error", () => {
       this._faceImg.hidden = true;
       this._faceFallback.style.display = "flex";
+    });
+
+    //Easter egg: si el usuario encuentra el huevo de pascua, cambia la expresión y dice algo divertido
+     window.addEventListener("portfolio:easter-egg-found", () => {
+      this.setExpression?.("surprised");
+      this.say?.(
+        document.documentElement.lang === "en"
+          ? "Wait... did a literal Easter egg just pop up behind the footer?!"
+          : "Espera... ¿acaba de asomarse un huevo de pascua literal detrás del footer?!"
+      );
     });
 
     window.addEventListener("pointermove", this._onPointerLook, { passive: true });
