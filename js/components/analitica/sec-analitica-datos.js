@@ -1,5 +1,5 @@
 // js/components/sec-analitica-datos.js
-import { BaseSectionComponent } from "../core/BaseSectionComponent.js";
+import { BaseSectionComponent } from "../../core/BaseSectionComponent.js";
 
 const SHELVES = [
   { id: "tech", nameEs: "Electrónica", nameEn: "Electronics", color: "#38bdf8", price: 420, margin: 0.28, weight: 0.18 },
@@ -49,7 +49,7 @@ class SecAnaliticaDatos extends BaseSectionComponent {
   }
 
   get cssPath() {
-    return "./css/components/sec-analitica-datos.css";
+    return "./css/components/analitica/sec-analitica-datos.css";
   }
 
   get translations() {

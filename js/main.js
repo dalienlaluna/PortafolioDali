@@ -7,7 +7,7 @@ import "./components/matematicas/sec-matematicas.js";
 import "./components/arte/sec-arte-juegos.js";
 import "./components/arte/sec-rincon-creativo.js";
 import "./components/companion-assistant.js";
-import "./components/sec-analitica-datos.js";
+import "./components/analitica/sec-analitica-datos.js";
 
 const sfx = new UISoundEngine();
 //const backdrop = new BackdropController();
@@ -104,7 +104,7 @@ const observer = new IntersectionObserver((entries) => {
       }
     }
   });
-}, { threshold: 0.45 });
+}, { threshold: 0.05 });
 
 document.querySelectorAll(".snap-block").forEach((sec) => observer.observe(sec));
 

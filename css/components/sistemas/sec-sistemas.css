@@ -1,53 +1,162 @@
+/* css/components/sec-sistemas.css */
 :host {
   display: block;
   width: 100%;
 }
 
-.sistemas-header {
-  margin-bottom: 2.5rem;
-  border-left: 3px solid var(--accent-primary, #00f0ff);
-  padding-left: 1.25rem;
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.section-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .section-tag {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--accent, #38bdf8);
   text-transform: uppercase;
-  color: var(--accent-primary, #00f0ff);
-  display: block;
-  margin-bottom: 0.4rem;
 }
 
-.section-title {
-  font-size: clamp(1.75rem, 3vw, 2.4rem);
-  margin: 0 0 0.75rem 0;
-  color: var(--text-primary, #f0f4f8);
+h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  color: var(--text-primary, #f8fafc);
+}
+
+.section-desc {
+  margin: 0;
+  max-width: 68ch;
+  line-height: 1.6;
+  color: var(--text-secondary, #94a3b8);
+}
+
+/* Barra de selección de módulos + flechas */
+.carousel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+}
+
+.module-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #94a3b8);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.pill-btn:hover {
+  color: var(--text-primary, #f8fafc);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.pill-btn.active {
+  background: var(--accent, #38bdf8);
+  color: #090d16;
   font-weight: 700;
 }
 
-.section-lead {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--text-secondary, #a0aec0);
-  max-width: 68ch;
-  margin: 0;
-}
-
-.stack-container {
+.nav-arrows {
   display: flex;
-  flex-direction: column;
-  gap: 3.5rem; /* Espacio generoso para que cada módulo destaque */
-  width: 100%;
+  align-items: center;
+  gap: 8px;
 }
 
-.module-slot {
-  width: 100%;
+.arrow-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border-accent, rgba(56, 189, 248, 0.35));
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--accent, #38bdf8);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
 }
 
-/* Vista de impresión limpia */
+.arrow-btn:hover {
+  background: var(--accent, #38bdf8);
+  color: #090d16;
+}
+
+.slide-counter {
+  font-size: 0.78rem;
+  color: var(--text-secondary, #94a3b8);
+  padding: 0 4px;
+}
+
+/* Carrusel horizontal con enfoque por slide */
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  opacity: 0.45;
+  transform: scale(0.985);
+}
+
+.carousel-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Al imprimir mostramos ambos proyectos apilados en el CV */
 @media print {
-  .stack-container {
-    gap: 1.5rem;
+  .carousel-controls {
+    display: none !important;
+  }
+  .carousel-track {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    gap: 18px;
+  }
+  .carousel-slide {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

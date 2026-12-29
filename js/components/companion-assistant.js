@@ -215,10 +215,11 @@ class CompanionAssistant extends BaseSectionComponent {
 
     // Estado interpolado actual del rig
     this._pose = { ...POSES.idle };
+    
 
     this._onContextEvent = (e) => {
       const ctx = e.detail?.context;
-      
+      console.log("CompanionAssistant: context event received:", ctx);
       if (ctx && CONTEXT_DATA[ctx]) {
         this.setContext(ctx);
       }
@@ -421,7 +422,7 @@ class CompanionAssistant extends BaseSectionComponent {
   setContext(contextKey) {
     if (!CONTEXT_DATA[contextKey]) return;
     this._currentContext = contextKey;
-    this._activeTopicIdx = -1;
+    this._activeTopicIdx = -1;    
 
     const data = CONTEXT_DATA[contextKey];
     this._setExpression(data.expr || "neutral");
