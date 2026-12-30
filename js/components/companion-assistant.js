@@ -185,8 +185,8 @@ const CONTEXT_DATA = {
     badge: { es: "Footer", en: "Footer" },    
     intro:
       {
-        es: "¡Llegaste al final! Dato transparente: tú diseñaste la arquitectura sin librerías, los modelos matemáticos y el arte; yo ayudé a picar el código modular y cazar bugs juntos.",
-        en: "You made it to the end! Full disclosure: you designed the zero-library architecture, math models, and artwork; I helped write the modular code and squash bugs together."
+        es: "¡Llegaste al final! Dato transparente: El humano diseñasó la arquitectura sin librerías, los modelos matemáticos y el arte; yo ayudé a picar el código modular y cazar bugs juntos.",
+        en: "You made it to the end! Full disclosure: The hueman designed the zero-library architecture, math models, and artwork; I helped write the modular code and squash bugs together."
       },
     anim: "wave",
     expr: "happy", // O la expresión positiva que tengas en tu carpeta assets/companion/

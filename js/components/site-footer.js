@@ -57,25 +57,25 @@ class SiteFooter extends BaseSectionComponent {
   get translations() {
     return {
       es: {
-        author_role: "Diseñado, ilustrado y arquitecturado por Tu Nombre · PortafolioDali",
+        author_role: "Diseñado, ilustrado y arquitecturado por Ricardo Dalí Amaya Cárdenas · PortafolioDali",
         btn_repo: "Repositorio GitHub ↗",
         btn_email: "Copiar correo",
         btn_copied: "¡Copiado!",
         btn_top: "↑ Volver arriba",
         ai_note_title: "Transparencia de Desarrollo (Humano + IA):",
         ai_note_body:
-          "La arquitectura cero-dependencias, algoritmos matemáticos, simulaciones y arte fueron dirigidos y diseñados por el autor; se utilizó IA como copiloto técnico para estructurar Web Components, depurar estilos y acelerar iteraciones.",
+          "La arquitectura cero-dependencias, algoritmos matemáticos, simulaciones y arte fueron dirigidos y diseñados por el autor; se utilizó IA como copiloto técnico para depurar estilos y acelerar iteraciones.",
         build_specs: "VANILLA JS · WEB COMPONENTS · 0 FRAMEWORKS"
       },
       en: {
-        author_role: "Designed, illustrated, and architected by Your Name · PortafolioDali",
+        author_role: "Designed, illustrated, and architected by Ricardo Dalí Amaya Cárdenas · PortafolioDali",
         btn_repo: "GitHub Repository ↗",
         btn_email: "Copy email",
         btn_copied: "Copied!",
         btn_top: "↑ Back to top",
         ai_note_title: "Development Transparency (Human + AI):",
         ai_note_body:
-          "The zero-dependency architecture, mathematical algorithms, simulations, and artwork were directed and designed by the author; AI was used as a technical copilot to scaffold Web Components, debug styles, and speed up iterations.",
+          "The zero-dependency architecture, mathematical algorithms, simulations, and artwork were directed and designed by the author; AI was used as a technical copilot to debug styles, and speed up iterations.",
         build_specs: "VANILLA JS · WEB COMPONENTS · 0 FRAMEWORKS"
       }
     };
