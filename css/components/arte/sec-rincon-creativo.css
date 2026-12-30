@@ -1,4 +1,8 @@
 /* css/components/arte/sec-rincon-creativo.css */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 :host {
   display: block;
   width: 100%;

@@ -26,11 +26,12 @@ const soundBtn = document.getElementById("sound-toggle");
 
 soundBtn.addEventListener("click", () => {
   sfx.enabled = !sfx.enabled;
+  const isMuted = !sfx.enabled; // <-- Faltaba declarar esta constante (lanzaba ReferenceError)
   soundBtn.textContent = sfx.enabled ? "🔊" : "🔇";
-   // Silenciar también etiquetas <audio> o <video> en el documento principal
-    document.querySelectorAll("audio, video").forEach((media) => {
-      media.muted = isMuted;
-    });
+  document.querySelectorAll("audio, video").forEach((media) => {
+    media.muted = isMuted;
+  });
+  window.dispatchEvent(new CustomEvent("portfolio:sound-change", { detail: { muted: isMuted } }));
   if (sfx.enabled) sfx.click();
 });
 
@@ -105,7 +106,7 @@ const observer = new IntersectionObserver((entries) => {
       }
     }
   });
-}, { threshold: 0.0 });
+}, { threshold: 0.15 });
 
 document.querySelectorAll(".snap-block").forEach((sec) => observer.observe(sec));
 

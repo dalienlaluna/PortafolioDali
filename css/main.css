@@ -16,7 +16,10 @@ body {
     linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
   background-size: 36px 36px;
+  min-height: 100vh;
+  margin: 0;
 }
+
 
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
@@ -127,7 +130,7 @@ main {
   z-index: 10;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 24px 160px;
+  padding: 0 24px 120px;
 }
 
 .snap-block {
@@ -296,4 +299,9 @@ section.portfolio-section.visible { opacity: 1; transform: translateY(0); }
   /* Ajustes ligeros de espaciado móvil para evitar desbordes */
   main { padding: 0 16px 130px; }
   .companion-dock { right: 14px; bottom: 14px; }
+}
+
+sec-hero, sec-sistemas, sec-matematicas, sec-arte-juegos, sec-analitica-datos, sec-rincon-creativo {
+  display: block;
+  margin-bottom: 96px; /* Mismo respiro exacto entre todas las secciones */
 }

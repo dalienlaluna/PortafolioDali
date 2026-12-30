@@ -3,8 +3,8 @@
   display: block;
   width: 100%;
   position: relative;
-  margin-top: 48px;
-  padding-top: 28px; /* Espacio reservado arriba para que asome el huevo */
+  margin-top: auto;      /* Si body es flex-column, lo empuja al fondo */
+  padding-top: 140px;    /* Espacio real debajo del reproductor musical */
   overflow: visible;
 }
 
@@ -15,7 +15,7 @@
 /* Huevo de pascua físico escondido detrás del borde superior del footer */
 .easter-egg-peek {
   position: absolute;
-  top: 28px;
+  top: 140px;            /* Igual al padding-top de :host */
   right: clamp(24px, 12vw, 140px);
   width: 44px;
   height: 54px;

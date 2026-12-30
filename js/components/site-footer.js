@@ -166,10 +166,14 @@ class SiteFooter extends BaseSectionComponent {
 
   _checkBottomReach() {
     if (!this._eggEl) return;
-    const scrollBottom = window.innerHeight + window.scrollY;
-    const docHeight = document.documentElement.scrollHeight;
-    // Se activa únicamente al tirar de la página hasta el tope final (margen de 8px)
-    const atVeryBottom = scrollBottom >= docHeight - 8;
+    const scrollBottom = Math.ceil(window.innerHeight + window.scrollY);
+    const docHeight = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight
+    );
+
+    // 35px de tolerancia para barras dinámicas en navegadores móviles
+    const atVeryBottom = scrollBottom >= docHeight - 35;
 
     this._eggEl.classList.toggle("is-visible", atVeryBottom);
 
@@ -178,6 +182,7 @@ class SiteFooter extends BaseSectionComponent {
       window.dispatchEvent(new CustomEvent("portfolio:easter-egg-found"));
     }
   }
+
 }
 
 customElements.define("site-footer", SiteFooter);
