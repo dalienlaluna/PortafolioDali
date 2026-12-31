@@ -189,9 +189,7 @@ const CONTEXT_DATA = {
         en: "You made it to the end! Full disclosure: The hueman designed the zero-library architecture, math models, and artwork; I helped write the modular code and squash bugs together."
       },
     anim: "wave",
-    expr: "happy", // O la expresión positiva que tengas en tu carpeta assets/companion/
-    
-    
+    expr: "happy", // O la expresión positiva que tengas en tu carpeta assets/companion/      
     
   }
 };
@@ -212,7 +210,7 @@ class CompanionAssistant extends BaseSectionComponent {
 
     this._onContextEvent = (e) => {
       const ctx = e.detail?.context;
-      console.log("CompanionAssistant: context event received:", ctx);
+      //console.log("CompanionAssistant: context event received:", ctx);
       if (ctx && CONTEXT_DATA[ctx]) {
         this.setContext(ctx);
       }
